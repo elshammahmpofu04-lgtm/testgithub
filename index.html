@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d42">
+  <title>Hobby Lobby Gift Card Offer | Feedback Survey</title>
+  <style>
+    :root {
+      --ink: #17383b;
+      --muted: #667477;
+      --teal: #123d42;
+      --teal-light: #e7f3ef;
+      --purple: #7254a5;
+      --purple-dark: #5b4389;
+      --paper: #f7f8f3;
+      --white: #ffffff;
+      --line: #e2e9e3;
+      --shadow: 0 5px 18px rgba(25, 55, 54, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      height: 68px;
+      background: var(--teal);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100% - 980px) / 2));
+    }
+    .mini-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--purple);
+      color: white;
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.05;
+      text-align: center;
+      letter-spacing: -.3px;
+    }
+    .topbar a { color: #e5eeee; text-decoration: none; font-weight: 600; }
+    .wrap { width: min(100% - 36px, 760px); margin: 0 auto; }
+    .hero { text-align: center; padding: 34px 0 26px; }
+    .brand-mark {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 22px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #8063b5, #5f478f);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 14px 28px rgba(91, 67, 137, .2);
+      font-size: 27px;
+      line-height: 1.02;
+      font-weight: 950;
+      letter-spacing: -1.4px;
+    }
+    h1 {
+      margin: 0 auto 12px;
+      max-width: 700px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 5vw, 40px);
+      line-height: 1.13;
+      color: var(--teal);
+    }
+    .accent { color: var(--purple); }
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 23px;
+      color: #5e696b;
+      font-size: 18px;
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 66px;
+      border-radius: 40px;
+      background: var(--purple);
+      color: white;
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 7px 15px rgba(91, 67, 137, .2);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .cta:hover { background: var(--purple-dark); transform: translateY(-1px); }
+    .section-title { text-align: center; font-size: 25px; margin: 24px 0 12px; color: var(--teal); }
+    .steps { display: grid; gap: 13px; }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+    .step-icon {
+      flex: 0 0 50px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--purple);
+      background: #f0ebf8;
+      font-size: 23px;
+    }
+    .step h3 { margin: 0 0 2px; font-size: 19px; color: var(--teal); }
+    .step p { margin: 0; color: var(--muted); font-size: 16px; }
+    .community { margin-top: 34px; }
+    .community-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .community-head h2 { margin: 0; font-size: 19px; color: #263b3c; }
+    .sort { color: #899294; font-size: 14px; }
+    .count { color: #9aa2a2; margin: 0 0 12px; }
+    .comments { display: grid; gap: 12px; }
+    .comment { display: flex; align-items: flex-start; gap: 12px; }
+    .avatar {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--teal);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .bubble {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(25, 55, 54, .035);
+    }
+    .bubble strong { display: block; font-size: 17px; margin-bottom: 2px; color: #202d2e; }
+    .bubble p { margin: 0; color: #414b4c; font-size: 16px; }
+    .comment-meta { display: flex; gap: 14px; align-items: center; margin-top: 9px; color: #9aa1a1; font-size: 14px; }
+    .comment-meta .sample { color: var(--purple); font-weight: 700; }
+    .faq { margin: 36px 0 28px; }
+    .faq h2 {
+      margin: 0 0 14px;
+      font: bold clamp(27px, 4vw, 34px) Georgia, "Times New Roman", serif;
+      color: #192f37;
+    }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      margin: 12px 0;
+      box-shadow: 0 2px 7px rgba(25, 55, 54, .04);
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 17px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #25383f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--purple); font-size: 23px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 0; padding: 0 20px 18px; color: var(--muted); }
+    .disclaimer { text-align: center; color: #7b8585; font-size: 14px; margin: 25px 0 34px; }
+    footer { text-align: center; padding: 22px 16px 34px; color: #899393; font-size: 13px; }
+    footer span { display: inline-block; padding: 12px 24px; background: white; border: 1px solid var(--line); border-radius: 30px; color: var(--ink); font-weight: 700; }
+    @media (max-width: 520px) {
+      .topbar { height: 60px; padding: 0 18px; }
+      .hero { padding-top: 25px; }
+      .brand-mark { width: 145px; height: 145px; border-radius: 29px; font-size: 24px; }
+      .intro { font-size: 16px; }
+      .cta { min-height: 60px; font-size: 19px; }
+      .step { padding: 14px; gap: 12px; }
+      .step h3 { font-size: 17px; }
+      .step p, .bubble p { font-size: 15px; }
+      .avatar { flex-basis: 42px; width: 42px; height: 42px; }
+      .bubble { padding: 12px 13px; }
+      summary { font-size: 16px; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="mini-logo" aria-label="Hobby Lobby offer">HOBBY<br>LOBBY</div>
+    <a href="#survey">Survey</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand-mark" aria-label="Hobby Lobby offer">HOBBY<br>LOBBY</div>
+      <h1>Get a <span class="accent">$250</span> Hobby Lobby Gift Card</h1>
+      <p class="intro">Take a quick survey about your shopping experience at Hobby Lobby. Review the offer details and eligibility before taking part.</p>
+      <a class="cta" href="#survey">View Survey Details&nbsp; →</a>
+    </section>
+
+    <section aria-labelledby="steps-title">
+      <h2 class="section-title" id="steps-title">Simple 3-Step Process</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="step-icon" aria-hidden="true">▤</div>
+          <div><h3>Share Your Feedback</h3><p>Answer a few questions about your recent craft and home-decor shopping experience.</p></div>
+        </article>
+        <article class="step">
+          <div class="step-icon" aria-hidden="true">◎</div>
+          <div><h3>Review the Offer</h3><p>Read the eligibility rules and any requirements shown on the official offer page.</p></div>
+        </article>
+        <article class="step">
+          <div class="step-icon" aria-hidden="true">✧</div>
+          <div><h3>Check Your Eligibility</h3><p>Any reward is subject to the promotion's terms, eligibility criteria and availability.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="community" aria-labelledby="community-title">
+      <div class="community-head">
+        <h2 id="community-title">COMMUNITY FEEDBACK</h2>
+        <span class="sort">Example comments</span>
+      </div>
+      <p class="count">Illustrative sample content</p>
+      <div class="comments">
+        <article class="comment">
+          <div class="avatar">JL</div>
+          <div class="bubble"><strong>Jordan Lewis</strong><p>The survey was straightforward and easy to follow. I made sure to read the terms before continuing.</p><div class="comment-meta"><span>Sample</span><span class="sample">Example comment</span></div></div>
+        </article>
+        <article class="comment">
+          <div class="avatar">MP</div>
+          <div class="bubble"><strong>Monica Price</strong><p>I like being able to share feedback about the products and shopping experience.</p><div class="comment-meta"><span>Sample</span><span class="sample">Example comment</span></div></div>
+        </article>
+        <article class="comment">
+          <div class="avatar">CW</div>
+          <div class="bubble"><strong>Caleb Wright</strong><p>Remember to check the eligibility details and make sure you understand each step.</p><div class="comment-meta"><span>Sample</span><span class="sample">Example comment</span></div></div>
+        </article>
+        <article class="comment">
+          <div class="avatar">AR</div>
+          <div class="bubble"><strong>Amelia Reed</strong><p>A clean page with the main information easy to find. The terms are important, too.</p><div class="comment-meta"><span>Sample</span><span class="sample">Example comment</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <details><summary>How long does the survey take?</summary><p>The time required depends on the questions and any additional steps displayed by the survey provider.</p></details>
+      <details><summary>What is the reward offer?</summary><p>The $250 amount is placeholder text for this demonstration. Only advertise a Hobby Lobby reward if you are authorized to do so and can provide genuine, verifiable offer terms.</p></details>
+      <details><summary>Are there any additional requirements?</summary><p>Some promotions may have eligibility rules or optional third-party offers. Review all terms, costs, subscriptions and cancellation conditions before agreeing.</p></details>
+      <details><summary>When will I receive a reward?</summary><p>Reward timing, if applicable, should be stated in the official promotion terms. This page does not guarantee that a reward will be issued.</p></details>
+    </section>
+
+    <section id="survey" class="disclaimer">
+      <strong>Offer information:</strong> This is a customizable demonstration landing page, not an active promotion. “Hobby Lobby” is a fictional sample name. It is not affiliated with or endorsed by any retailer. Do not collect personal information or advertise a reward unless you have authorization and verifiable terms.
+    </section>
+  </main>
+
+  <footer><span>hobby-lobby-offer.example</span><p>© 2026 Hobby Lobby — Demo landing page</p></footer>
+</body>
+</html>
